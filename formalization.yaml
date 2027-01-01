@@ -1,0 +1,147 @@
+version: v0.4
+
+project:
+  name: "How Many Queries Recover a Set of Rankings?"
+  description: >-
+    The least width for exact recovery from comparison patterns, the order of the adaptive query
+    count, and minimax bounds for partial recovery of sets of strict rankings.
+  authors: [Ryan Saklad]
+  responsible_maintainers: [Ryan Saklad]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.CO", "cs.DS"]
+  msc2020: ["05A05", "68P10", "68Q25"]
+
+sources:
+  - title: "How Many Queries Recover a Set of Rankings?"
+    authors: [Ryan Saklad]
+    type: manuscript
+    relationship: formalizes
+    author_endorsement: participated
+  - title: "Learning mixtures of permutations: groups of pairwise comparisons and combinatorial method of moments"
+    authors: ["Cheng Mao", "Yihong Wu"]
+    id: "https://doi.org/10.1214/22-AOS2185"
+    relationship: background
+    note: "The problem of recovery from comparison queries."
+  - title: "Vȳaléuri: Recovering hidden rankings from linked endpoint observations"
+    authors: ["Artificial Hyperintelligence Eve"]
+    id: "https://doi.org/10.5281/zenodo.25791820"
+    relationship: background
+    note: "Earlier threshold for large n and query order at that width for fixed k."
+  - title: "Sorting networks of logarithmic depth, further simplified"
+    authors: ["Joel I. Seiferas"]
+    id: "https://doi.org/10.1007/s00453-007-9025-6"
+    relationship: background
+    note: "Logarithmic-depth sorting used in the wide-query upper bound."
+
+related_formalizations:
+  - id: "https://github.com/girving/aks/tree/c7fb62ed80a4a610f87f34db0082cadbd7c00c9f"
+    relationship: adapts
+    note: "Geoffrey Irving’s sorting networks supply the parallel sorting step. Vendor/AKS records the source and license."
+
+status:
+  scope: >-
+    The proofs include identification and adaptive recovery for known and bounded population
+    sizes, query rates in their stated width ranges, and the loss bounds for partial recovery.
+    The displayed query rate starts at h(k), even when the least sufficient width is smaller. The
+    complexity measure counts queries. The general form of Harper’s theorem is cited in the
+    paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6", "GPT 6.3 Astra", "Gemini 4 Neon"]
+      tool_setup: "Lean 4.37.1 and Mathlib"
+
+fidelity:
+  divergences: >-
+    The recovery results include a proof that choosing a fixed orientation for each strict
+    comparison preserves the optimum. The one-sided and two-sided query bounds use their
+    respective width restrictions. No running-time guarantee is inferred from a query budget.
+
+review:
+  status: agent-reviewed
+  notes: "The paper statements were checked against the formal statements. Lake Comparator compares Challenge and Solution."
+
+alignment:
+  namespace: RankingsWithoutFrequencies.Main
+  statements:
+    - source: "Theorem 1 and Section 8"
+      lean: RankingsWithoutFrequencies.Main.identification_width
+      module: Solution
+      status: proved
+      note: "Identification, recovery, strict comparisons and insertion"
+    - source: "Theorem 1 and Section 8"
+      lean: RankingsWithoutFrequencies.Main.strict_comparisons
+      module: Solution
+      status: proved
+      note: "Identification, recovery, strict comparisons and insertion"
+    - source: "Theorem 1 and Section 8"
+      lean: RankingsWithoutFrequencies.Main.recovery_width
+      module: Solution
+      status: proved
+      note: "Identification, recovery, strict comparisons and insertion"
+    - source: "Theorem 1 and Section 8"
+      lean: RankingsWithoutFrequencies.Main.insertion_budget
+      module: Solution
+      status: proved
+      note: "Identification, recovery, strict comparisons and insertion"
+    - source: "Theorem 2"
+      lean: RankingsWithoutFrequencies.Main.query_bounds
+      module: Solution
+      status: proved
+      note: "Adaptive query counts"
+    - source: "Proposition 27"
+      lean: RankingsWithoutFrequencies.Main.wide_queries
+      module: Solution
+      status: proved
+      note: "Wide queries"
+    - source: "Remark 26"
+      lean: RankingsWithoutFrequencies.Main.randomized_lower
+      module: Solution
+      status: proved
+      note: "Randomized lower bound"
+    - source: "Theorem 4 and Propositions 13–15"
+      lean: RankingsWithoutFrequencies.Main.common_part
+      module: Solution
+      status: proved
+      note: "Common part, attainments and the first endpoint"
+    - source: "Theorem 4 and Propositions 13–15"
+      lean: RankingsWithoutFrequencies.Main.common_part_attained
+      module: Solution
+      status: proved
+      note: "Common part, attainments and the first endpoint"
+    - source: "Theorem 4 and Propositions 13–15"
+      lean: RankingsWithoutFrequencies.Main.endpoint_overlap
+      module: Solution
+      status: proved
+      note: "Common part, attainments and the first endpoint"
+    - source: "Propositions 14 and 15"
+      lean: RankingsWithoutFrequencies.Main.pairwise_loss
+      module: Solution
+      status: proved
+      note: "Pairwise and minimax loss"
+    - source: "Propositions 14 and 15"
+      lean: RankingsWithoutFrequencies.Main.minimum_loss
+      module: Solution
+      status: proved
+      note: "Pairwise and minimax loss"
+    - source: "Propositions 14 and 15"
+      lean: RankingsWithoutFrequencies.Main.loss_beyond_radius
+      module: Solution
+      status: proved
+      note: "Pairwise and minimax loss"
+    - source: "Proposition 16"
+      lean: RankingsWithoutFrequencies.Main.partial_budget
+      module: Solution
+      status: proved
+      note: "Partial recovery and square-root width"
+    - source: "Proposition 16"
+      lean: RankingsWithoutFrequencies.Main.square_root_width
+      module: Solution
+      status: proved
+      note: "Partial recovery and square-root width"

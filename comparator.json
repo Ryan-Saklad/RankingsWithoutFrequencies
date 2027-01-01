@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RankingsWithoutFrequencies.Main.identification_width",
+    "RankingsWithoutFrequencies.Main.strict_comparisons",
+    "RankingsWithoutFrequencies.Main.recovery_width",
+    "RankingsWithoutFrequencies.Main.insertion_budget",
+    "RankingsWithoutFrequencies.Main.query_bounds",
+    "RankingsWithoutFrequencies.Main.wide_queries",
+    "RankingsWithoutFrequencies.Main.randomized_lower",
+    "RankingsWithoutFrequencies.Main.common_part",
+    "RankingsWithoutFrequencies.Main.common_part_attained",
+    "RankingsWithoutFrequencies.Main.endpoint_overlap",
+    "RankingsWithoutFrequencies.Main.pairwise_loss",
+    "RankingsWithoutFrequencies.Main.minimum_loss",
+    "RankingsWithoutFrequencies.Main.loss_beyond_radius",
+    "RankingsWithoutFrequencies.Main.partial_budget",
+    "RankingsWithoutFrequencies.Main.square_root_width"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
